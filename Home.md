@@ -1,6 +1,6 @@
 # PikaReader4PI
 
-* [Reference Bill of Materials](https://github.com/PikaTimer/PikaReader4Pi/wiki/Bill-of-Materials)
+* [Reference Parts List](https://github.com/PikaTimer/PikaReader4Pi/wiki/Reference-Parts-List)
 * Prepping the Raspberry PI
 * Wiring Diagram
 * Install / Configure PikaReader
