@@ -19,14 +19,8 @@ Below is the reference list of parts required to build a standalone PikaReader. 
 * Passive Cooling Case | $12 | https://www.amazon.com/dp/B07VD568FB
 * Pi Case | $7 | https://www.amazon.com/gp/product/B074T7D1V5/ref=ox_sc_act_title_1?smid=A3OWUO30LQJ1NE&psc=1
 
-
 ### GPS Module for TimeSync: 
 * GPS Hat | $30 | https://www.adafruit.com/product/2324
-* GPIO Stacking Header | $3 | https://www.adafruit.com/product/2223
-* Brass M2.5 Standoffs | $1 | Brass M2.5 Standoffs 16mm tall - Black Plated - Pack of 2
-
-### EZ connect hat for rapid Prototyping (avoids soldering connections:
-* Pi-EzConnect HAT | $20 | https://www.adafruit.com/product/2711
 * GPIO Stacking Header | $3 | https://www.adafruit.com/product/2223
 * Brass M2.5 Standoffs | $1 | Brass M2.5 Standoffs 16mm tall - Black Plated - Pack of 2
 
@@ -57,8 +51,12 @@ Below is the reference list of parts required to build a standalone PikaReader. 
 * 22 guage wire | $11 | https://www.amazon.com/gp/product/B09X45S4L1/
 * rp-tnc -> bnc adapter | $10 | https://www.amazon.com/RFaha-Female-Adapter-Coaxial-Connector/dp/B0932V73K3
 
+### Optional: EZ connect hat for rapid Prototyping (avoids soldering connections):
+* Pi-EzConnect HAT | $20 | https://www.adafruit.com/product/2711
+* GPIO Stacking Header | $3 | https://www.adafruit.com/product/2223
+* Brass M2.5 Standoffs | $1 | Brass M2.5 Standoffs 16mm tall - Black Plated - Pack of 2
 
-## Base Cost: $385
+## Base Cost: About $350
 
 ### Supported RFID Readers:  
 * Impinj R700 / R420 | $variable | https://www.atlasrfidstore.com/impinj-r700-RAIN-rfid-reader/
