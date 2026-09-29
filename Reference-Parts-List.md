@@ -27,6 +27,8 @@ Below is the reference list of parts required to build a standalone PikaReader. 
 ### 2nd NIC for dedicated link to the RFID Reader: 
 * USB Ethernet | $12 | https://www.amazon.com/dp/B00MYTSN18
 
+NOTICE: USB3 based adapters will jam the GPS signal. Ensure the adapter works with USB-2 ports and connect the adapter to the USB-2 ports on the Raspberry PI (not the blue ones)
+
 ### Buttons and Switches: 
 * On/Off Switch | $5 | https://www.adafruit.com/product/916
 * LED Momentary Switch | $5 | https://www.adafruit.com/product/560
