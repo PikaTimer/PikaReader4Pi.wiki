@@ -11,7 +11,7 @@ Below is the reference list of parts required to build a standalone PikaReader. 
 * Cable for INA237 | $2 | https://www.adafruit.com/product/5385
 * POE+ Injector | $22 | https://www.amazon.com/PoE-Texas-DC-Powered-Injector-Converts/dp/B0CRVQ4GZ1/
 * 2.1 / 5mm connector | $2 | https://www.adafruit.com/product/369
-* 5v Step Down transformer: EA5-5v | $7 | https://www.amazon.com/dp/B09VY3WQ93
+* 5v Step Down transformer: EA50-5V | $7 | https://www.amazon.com/dp/B09VY3WQ93
 
 ### Raspberry Pi (4b w/ 1G): 
 * Raspberry PI 4b (1g) | $35 | https://www.pishop.us/product/raspberry-pi-4-model-b-1gb/
