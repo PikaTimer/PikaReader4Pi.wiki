@@ -19,7 +19,7 @@ The LCD displays the following basic system details on the first two lines:
 * **Unit Name**: A user-configurable short name for the unit (e.g. "PR4-04") 
 * **IP Address**: The IP address of the unit or "No Network" if there is no active network connection.
 * **Battery Level / Runtime**: The battery Percentage and the estimated remaining runtime
-* **Time of Day and Clock Source**: The current time of day in HH:MM:SS and one of the following indicators 
+* **Time of Day and Clock Source**: The current time of day in HH:MM:SS and one of the following indicators
     * **G**: GPS Sourced (NTP Stratum 1)
     * **N**: NTP Sourced time (NTP Stratum 2 -> 7)
     * **L**: Local RTC
