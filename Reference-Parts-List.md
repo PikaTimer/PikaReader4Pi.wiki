@@ -9,20 +9,21 @@ Below is the reference list of parts required to build a standalone PikaReader. 
 * Battery (160Wh) | $60 | https://www.amazon.com/dp/B0FX8KFSSG
 * Voltmeter (INA237) | $10 | https://www.adafruit.com/product/6340
 * Cable for INA237 | $2 | https://www.adafruit.com/product/5385
-* POE+ Injector | $22 | https://www.amazon.com/PoE-Texas-DC-Powered-Injector-Converts/dp/B0CRVQ4GZ1/
+* POE+ Injector | $22 | https://www.amazon.com/dp/B0CRVQ4GZ1/
 * 2.1 / 5mm connector | $2 | https://www.adafruit.com/product/369
 * 5v Step Down transformer: EA50-5V | $7 | https://www.amazon.com/dp/B09VY3WQ93
 
 ### Raspberry Pi (4b w/ 1G): 
 * Raspberry PI 4b (1g) | $35 | https://www.pishop.us/product/raspberry-pi-4-model-b-1gb/
-* SD Card | 35 | https://www.bhphotovideo.com/c/product/1466563-REG/sandisk_sdsqqnr_128g_an6ia_high_endurance_microsd_128gb.html
+* SD Card | $27 | https://www.bhphotovideo.com/c/product/1987067-REG/sandisk_sdsqqnr_064g_gn6ia_64gb_high_endurance_microsdhc.html
 * Passive Cooling Case | $12 | https://www.amazon.com/dp/B07VD568FB
-* Pi Case | $7 | https://www.amazon.com/gp/product/B074T7D1V5/ref=ox_sc_act_title_1?smid=A3OWUO30LQJ1NE&psc=1
+* Pi Case | $7 | https://www.amazon.com/gp/product/B074T7D1V5/
 
-### GPS Module for TimeSync: 
+### RTC and GPS Module for TimeSync: 
 * GPS Hat | $30 | https://www.adafruit.com/product/2324
 * GPIO Stacking Header | $3 | https://www.adafruit.com/product/2223
-* Brass M2.5 Standoffs | $1 | Brass M2.5 Standoffs 16mm tall - Black Plated - Pack of 2
+* Optional: 28db GPS Antenna| $8 | https://www.amazon.com/dp/B0C3H6BKHC
+* DS3231 Based TCXO RTC | $15 | https://www.adafruit.com/product/4282
 
 ### 2nd NIC for dedicated link to the RFID Reader: 
 * USB Ethernet | $12 | https://www.amazon.com/dp/B00MYTSN18
@@ -39,7 +40,7 @@ NOTICE: USB3 based adapters will jam the GPS signal. Ensure the adapter works wi
 * Jumper | $2 | https://www.adafruit.com/product/3950
 
 ### Cooling:  
-* 60mm Fan | $7 | https://www.coolerguys.com/products/evercool-60x60x15mm-5v-fan-model-ec6015m05ca
+* 60mm Fan | $17 | https://www.amazon.com/gp/product/B01K4HVBBU/
 * Fan Filter (x2) | $6 | https://www.coolerguys.com/collections/60mm-grills-filters/products/60mm-aluminum-fan-filter-black
 * Fan Guard | $1 | https://www.coolerguys.com/products/60mm-black-finger-grill-fan-guard
 
@@ -55,7 +56,7 @@ NOTICE: USB3 based adapters will jam the GPS signal. Ensure the adapter works wi
 ### Optional: EZ connect hat for rapid Prototyping (avoids soldering connections):
 * Pi-EzConnect HAT | $20 | https://www.adafruit.com/product/2711
 * GPIO Stacking Header | $3 | https://www.adafruit.com/product/2223
-* Brass M2.5 Standoffs | $1 | Brass M2.5 Standoffs 16mm tall - Black Plated - Pack of 2
+
 
 ## Base Cost: About $350
 
