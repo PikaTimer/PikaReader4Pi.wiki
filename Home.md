@@ -13,4 +13,4 @@ The reference implementation described below will allow you to build a standalon
 * Install / Configure PikaReader
 * Install / Configure PikaReader4Pi 
 * Using the reader
-# [Completed Unit Photos](https://github.com/PikaTimer/PikaReader4Pi/wiki/PikaReader4Pi-Completed-Unit-Photos)
+* [Completed Unit Photos](https://github.com/PikaTimer/PikaReader4Pi/wiki/PikaReader4Pi-Completed-Unit-Photos)
