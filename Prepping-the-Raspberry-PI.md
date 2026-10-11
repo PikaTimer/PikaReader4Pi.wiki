@@ -55,7 +55,11 @@ The LCD, INA237 voltage meter, and PiRTC real time clock make use of the I2C sys
 
 
 # Setup the RTC (Highly Recommended)
-If you purchased the recommended PiRTC based on the DS3231 TCOX, follow the setup guide at https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi We highly recommend that you purchase the one designed to go on top of the GPIO header at https://www.adafruit.com/product/4282 to save yourself some headaches. Don't forget the CR1220 coin cell battery. 
+Ensuring an accurate time source is critical to the functioning of the system. While the GPS based sync can provide a very accurate timesource, and the NTP setup also provides a very good reference, there are times where GPS will not work (indoors) and you do not have a working internet connection to make use of NTP. In those cases, having a local RTC that is accurate to within a second or two per month will save the day. 
+
+The recommended PiRTC is based on the DS3231 chip which makes use of a temperature controlled oscillator (aka a TCOX). Unlike a normal non-temperature controlled clock that is accurate to within 5 or so minutes per month, this one will ensure that the local clock is within a second or so even if it is powered off for a week or two. Follow the setup guide at https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi We highly recommend that you purchase the one designed to go on top of the GPIO header at https://www.adafruit.com/product/4282 to save yourself some headaches. Don't forget the CR1220 coin cell battery. 
+
+Note to Raspberry Pi 5 users: The Pi 5 comes with a built in RTC, but the battery is not included. If you want to use the higher precision DS3231 based RTC, don't forget to first disable the built in RTC. 
 
 # Wireless Network Setup
 While the wired network connection is easy, a wireless network makes race day setup a bit faster and easier. If you want to 
