@@ -31,6 +31,8 @@ Note that you will need to pay attention to the fact that the GPS hat uses GPIO 
 # Reader Networking Setup
 It is highly recommended to use a dedicated USB Network Adapter to connect to the reader and place any readers on this dedicated connection. This way all of the readers can be configured with the exact same IP address and not interfere with any other PikaReader units on your network. 
 
+**WARNING: A USB 3 connected network adapter will jam the GPS signal!!!** Do not connect a USB network adapter to one of the two USB-3 ports (the blue ones) on your raspberry pi. USB3 has a nasty habit of spewing rf interference in the key frequencies that gps operates on and will quickly drown out any legitimate gps signal. Purchase an adapter that will work with the lower power provided by USB-2 and connect the adapter to the USB 2 interface instead. 
+
 Upon adding a USB network adapter, the system will create a "Wired connection 2" network profile. Configure this network with a static IP address and disable ipv6 as follows: 
 * nmcli con mod 'Wired connection 2' ipv4.address 192.0.2.1/24
 * nmcli con modify "Wired connection 2" ipv6.method disabled
