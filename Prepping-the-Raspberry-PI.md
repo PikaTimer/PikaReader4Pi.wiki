@@ -49,7 +49,8 @@ The LCD, INA237 voltage meter, and PiRTC real time clock make use of the I2C sys
 
 # Prepare for the installation of PikaReader and PikaReader4Pi by installing the required system packages
 * sudo apt-get install openjdk-25-jdk
-* sudo apt-get install python3-websockets
+* sudo apt-get install python3-websockets python3-tomlkit python3-smbus2 python3-rpi-lgpio
+
 
 # Setup the RTC (Highly Recommended)
 If you purchased the recommended PiRTC based on the DS3231 TCOX, follow the setup guide at https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi We highly recommend that you purchase the one designed to go on top of the GPIO header at https://www.adafruit.com/product/4282 to save yourself some headaches. Don't forget the CR1220 coin cell battery. 
