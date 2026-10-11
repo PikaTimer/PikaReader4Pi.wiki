@@ -19,9 +19,11 @@ Before clicking the Write option, the imager will prompt you to apply OS customi
 Full walkthroughs are available on the internet. See https://raspberrytips.com/install-raspbian-raspberry-pi/ for an example. 
 
 # Filesystem Journaling
-This unit is battery operated and the system has no "nice" off button. The typical way to power off the system is the computer equivalent of a a rug pull. The default Debian Trixie system uses the EXT4 filesystem and enabling journaling will effectively mitigate any risk of critical data loss in the event of a sudden power off of the system. Once you have the system up and running, it is highly recommended that you enable filesystem journaling as follows:
+This unit is battery operated and the system has no "nice" off button. The typical way to power off the system is the computer equivalent of a a rug pull. The default Raspberry Pi operating system uses the EXT4 filesystem and enabling data journaling will effectively mitigate any risk of critical data loss in the event of a sudden power off of the system. Once you have the system up and running, it is highly recommended that you enable filesystem journaling as follows:
 * Add "noatime,data=journal,commit=1" to root partition for /etc/fstab
 * Add "rootflags=data=journal" to end of config line of /boot/firmware/cmdline.txt
+
+Note that there are several UPS Hats available for the Raspberry Pi, and you are welcome to install one if you wish. Just be careful about how you power the unit and ensure that the UPS will auto-restart the system once power is restored. 
 
 # GPS Setup
 Setup of the Adafruit Ultimate GPS hat is best covered in this article: https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/
