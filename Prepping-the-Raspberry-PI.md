@@ -71,6 +71,8 @@ con-name "<Network Name>" \
 ssid "<Network Name>" \
 wifi-sec.key-mgmt wpa-psk \
 wifi-sec.psk "Password"
+
+nmcli connection modify "<Network Name>" connection.autoconnect yes
 ```
 
 ## Step 3: Setup the system to disable the wireless network if you connect an ethernet cable to the system:
