@@ -8,7 +8,7 @@ The reference implementation described below will allow you to build a standalon
 
 ## Table of Contents:
 * [Reference Parts List](Reference-Parts-List)
-* Prepping the Raspberry PI
+* [Prepping the Raspberry PI](Prepping-the-Raspberry-PI)
 * Wiring Diagram
 * Install / Configure PikaReader
 * Install / Configure PikaReader4Pi 
