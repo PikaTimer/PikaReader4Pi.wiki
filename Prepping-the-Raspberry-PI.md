@@ -58,7 +58,7 @@ If you purchased the recommended PiRTC based on the DS3231 TCOX, follow the setu
 While the wired network connection is easy, a wireless network makes race day setup a bit faster and easier. If you want to 
 
 ## Step 1: Set the wifi region (if you didn't do it already)
-`sudo raspi-config nonint do_wifi_country US
+` sudo raspi-config nonint do_wifi_country US `
 
 ## Step 2: Setup the wireless network
 Run the following command as root: 
