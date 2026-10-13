@@ -30,31 +30,18 @@ Setup of the Adafruit Ultimate GPS hat is best covered in this article: https://
 
 Note that you will need to pay attention to the fact that the GPS hat uses GPIO pin #4 for the PPS signal. also make sure you disable the serial console with the "sudo raspi-config noinit do_serial_cons 1" command and reboot before proceeding. 
 
-# Reader Networking Setup
-It is highly recommended to use a dedicated USB Network Adapter to connect to the reader and place any readers on this dedicated connection. This way all of the readers can be configured with the exact same IP address and not interfere with any other PikaReader units on your network. 
-
-**WARNING: A USB 3 connected network adapter will jam the GPS signal!!!** Do not connect a USB network adapter to one of the two USB-3 ports (the blue ones) on your raspberry pi. USB3 has a nasty habit of spewing rf interference in the key frequencies that gps operates on and will quickly drown out any legitimate gps signal. Purchase an adapter that will work with the lower power provided by USB-2 and connect the adapter to the USB 2 interface instead. 
-
-Upon adding a USB network adapter, the system will create a "Wired connection 2" network profile. Configure this network with a static IP address and disable ipv6 as follows: 
-* nmcli con mod 'Wired connection 2' ipv4.address 192.0.2.1/24
-* nmcli con modify "Wired connection 2" ipv6.method disabled
-
-This will setup the network to use the 192.0.2.1 "TEST-NET-1 " address range. This range is almost never used for any internal uses; network admins almost always pick one of the more common RFC1918 ranges (10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16) so this should help avoid any routing issues. 
-
- Configure your first reader with an IP address of 192.0.2.10 with the same class-c subnet (a "/24" or 255.255.255.0) and a default router of "192.0.2.1". You can increment this IP as needed if you have more than one reader (.11, .12, and so on). 
-
-If you have multiple readers, you will need to install a small switch to place between the dedicated NIC and the readers. Optionally, you can connect the main NIC to a managed switch and setup a dedicated and isolated vlan for the readers. This is a bit beyond the scope of this guide, but google or ChatGPT / Claude should be your friends. 
-
 # Enabling I2C
 The LCD, INA237 voltage meter, and PiRTC real time clock make use of the I2C system. Enable the system and install the needed software with the following commands:
-* sudo raspi-config nonint do_i2c 0
-* sudo apt install i2c-tools
-
+```
+sudo raspi-config nonint do_i2c 0
+sudo apt install i2c-tools
+```
 
 # Prepare for the installation of PikaReader and PikaReader4Pi by installing the required system packages
-* sudo apt-get install openjdk-25-jdk
-* sudo apt-get install python3-websockets python3-tomlkit python3-smbus2 python3-rpi-lgpio
-
+```
+sudo apt-get install openjdk-25-jdk
+sudo apt-get install python3-websockets python3-tomlkit python3-smbus2 python3-rpi-lgpio
+```
 
 # Setup the RTC (Highly Recommended)
 Ensuring an accurate time source is critical to the functioning of the system. While the GPS based sync can provide a very accurate timesource, and the NTP setup also provides a very good reference, there are times where GPS will not work (indoors) and you do not have a working internet connection to make use of NTP. In those cases, having a local RTC that is accurate to within a second or two per month will save the day. 
@@ -63,13 +50,40 @@ The recommended PiRTC is based on the DS3231 chip which makes use of a temperatu
 
 Note to Raspberry Pi 5 users: The Pi 5 comes with a built in RTC, but the battery is not included. If you want to use the higher precision DS3231 based RTC, don't forget to first disable the built in RTC. 
 
-# Wireless Network Setup
+# Networking
+
+## Reader Network Setup
+It is highly recommended to use a dedicated USB Network Adapter to connect to the reader and place any readers on this dedicated connection. This way all of the readers can be configured with the exact same IP address and not interfere with any other PikaReader units on your network. 
+
+**WARNING: A USB-3 connected network adapter will jam the GPS signal!** Do not connect a USB network adapter to one of the two USB-3 ports (the blue ones) on your raspberry pi. USB-3 has a nasty habit of spewing rf interference in the key frequencies that gps operates on and will quickly drown out any legitimate gps signal. Purchase an adapter that will work with the lower power provided by USB-2 and connect the adapter to the USB 2 interface instead. 
+
+Upon adding a USB network adapter, the system will create a "Wired connection 2" network profile. Configure this network with a static IP address and disable ipv6 as follows: 
+```
+sudo nmcli con mod 'Wired connection 2' ipv4.address 192.0.2.1/24
+sudo nmcli con modify "Wired connection 2" ipv6.method disabled
+```
+
+This will setup the network to use the 192.0.2.1 "TEST-NET-1 " address range. This range is almost never used for any internal uses; network admins almost always pick one of the more common RFC1918 ranges (10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16) so this should help avoid any routing issues. 
+
+ Configure your first reader with an IP address of 192.0.2.10 with the same class-c subnet (a "/24" or 255.255.255.0) and a default router of "192.0.2.1". You can increment this IP as needed if you have more than one reader (.11, .12, and so on). 
+
+If you have multiple readers, you will need to install a small switch to place between the dedicated NIC and the readers. Optionally, you can connect the main NIC to a managed switch and setup a dedicated and isolated vlan for the readers. This is a bit beyond the scope of this guide, but google or ChatGPT / Claude should be your friends. 
+
+
+## Network Tweaks
+If you want to boot the system when it is not connected to a network, disable the system startup stript that waits for the network with the following two commands:
+```
+sudo service NetworkManager-wait-online disable
+sudo systemctl mask NetworkManager-wait-online.service
+```
+
+## Wireless Network Setup
 While the wired network connection is easy, a wireless network makes race day setup a bit faster and easier. If you want to 
 
-## Step 1: Set the wifi region (if you didn't do it already)
+### Step 1: Set the wifi region (if you didn't do it already)
 ` sudo raspi-config nonint do_wifi_country US `
 
-## Step 2: Setup the wireless network
+### Step 2: Setup the wireless network
 Run the following command as root: 
 ```
 nmcli connection add \
@@ -83,8 +97,8 @@ wifi-sec.psk "Password"
 nmcli connection modify "<Network Name>" connection.autoconnect yes
 ```
 
-## Step 3: Setup the system to disable the wireless network if you connect an ethernet cable to the system:
- Create a file at /etc/NetworkManager/dispatcher.d/99-wifi-exclusive.sh with the following script:
+### Step 3: Setup the system to disable the wireless network if you connect an ethernet cable to the system:
+As root, create a file at /etc/NetworkManager/dispatcher.d/99-wifi-exclusive.sh with the following script:
 ```
 # The system device name for your primary interface
 PRIMARY_INTERFACE="eth0"
@@ -107,8 +121,10 @@ fi
 ```
 
 Run the following two commands as root:
-* chown root:root /etc/NetworkManager/dispatcher.d/99-wifi-exclusive.sh
-* chmod 744 /etc/NetworkManager/dispatcher.d/99-wifi-exclusive.sh
+```
+chown root:root /etc/NetworkManager/dispatcher.d/99-wifi-exclusive.sh
+chmod 744 /etc/NetworkManager/dispatcher.d/99-wifi-exclusive.sh
+```
 
 
 
