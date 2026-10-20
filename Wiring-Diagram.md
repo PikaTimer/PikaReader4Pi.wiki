@@ -1,7 +1,8 @@
 
 # Power Layout and Wiring
 The basic power flow is outlined in the following diagram:
-<img width="768" alt="Power Wiring Diagram" src="https://github.com/user-attachments/assets/5c1d51fc-06d3-4193-a4a4-07de32d8b72e" />
+<img width="1536" height="1024" alt="PikaReader Power Wiring Diagram" src="https://github.com/user-attachments/assets/8b6af0ac-a75d-4f3a-b109-eca497fc4bf5" />
+
 
 The general overview:
 1. Connect the battery to the On/Off switch and then the Vin+ of the INA237 voltage monitor. 
