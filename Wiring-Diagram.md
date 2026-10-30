@@ -3,8 +3,7 @@
 The basic power flow is outlined in the following diagram:
 <img width="1536" height="1024" alt="PikaReader Power Wiring Diagram" src="https://github.com/user-attachments/assets/8b6af0ac-a75d-4f3a-b109-eca497fc4bf5" />
 
-
-The general overview:
+General overview:
 1. Connect the battery to the On/Off switch and then the Vin+ of the INA237 voltage monitor. 
 2. Connect the Vin- to the 5v converter and the PoE converter
 3. Connect the battery negative terminal to the corresponding connections on the 5v and PoE converters
