@@ -1,7 +1,8 @@
 
 # Power Layout and Wiring
 The basic power flow is outlined in the following diagram:
-<img width="1536" height="1024" alt="PikaReader Power Wiring Diagram" src="https://github.com/user-attachments/assets/8b6af0ac-a75d-4f3a-b109-eca497fc4bf5" />
+<img width="1509" height="632" alt="PikaReader Power Wiring Diagram" src="https://github.com/user-attachments/assets/5c0dd006-ced6-4501-8aaf-48382a657a98" />
+
 
 General overview:
 1. Connect the battery to the On/Off switch and then the Vin+ of the INA237 voltage monitor. 
@@ -52,4 +53,4 @@ Unused GPIO ports are not shown.
 |           39 | —             | Ground        | Ground (GND)                   |                   |
 |           40 | GPIO 21       | GPIO 21       | General Purpose I/O            | Start Button      |
 
-Note that /dev/ttyAMA4 and 5 are reserved for future ttl based reader connectivity. 
+Note that GPIO 8, 9, 12, and 13 (ttyAMA4 and ttyAMA5) are reserved for future ttl based reader connectivity. 
